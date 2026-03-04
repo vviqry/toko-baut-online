@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Toko Baut Online - Jual baut, mur, ring, sekrup, dan perlengkapan pertanian. Harga terjangkau, kualitas terjamin.">
+    <title>Toko Baut Online - Hardware & Perlengkapan Pertanian</title>
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WECCC8EBLC"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-WECCC8EBLC');
+    </script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">🔩</span>
+                <h1>Toko<span>Baut</span></h1>
+            </a>
+            
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Cari produk... (baut, mur, v-belt, dll)">
+                    <button onclick="searchProducts()">🔍</button>
+                </div>
+            </div>
+            
+            <div class="nav-links">
+                <a href="seller.html" class="nav-link">🔐 Seller</a>
+            </div>
+            
+            <button class="cart-btn" onclick="toggleCart()">
+                🛒 Keranjang
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Categories -->
+    <nav class="categories">
+        <div class="categories-container" id="categoriesContainer">
+            <button class="category-btn active" data-category="all">📦 Semua</button>
+            <button class="category-btn" data-category="baut">🔩 Baut</button>
+            <button class="category-btn" data-category="mur">⚙️ Mur</button>
+            <button class="category-btn" data-category="ring">⭕ Ring</button>
+            <button class="category-btn" data-category="sekrup">🪛 Sekrup</button>
+            <button class="category-btn" data-category="paku">📍 Paku</button>
+            <button class="category-btn" data-category="fisher">🔌 Fisher</button>
+            <button class="category-btn" data-category="kunci">🔧 Kunci & Alat</button>
+            <button class="category-btn" data-category="pertanian">🚜 Pertanian</button>
+            <button class="category-btn" data-category="vbelt">🔄 V-Belt</button>
+            <button class="category-btn" data-category="bearing">💿 Bearing</button>
+            <button class="category-btn" data-category="lainnya">📁 Lainnya</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <h2 class="section-title">📦 Produk Tersedia</h2>
+        
+        <div class="product-grid" id="productGrid">
+            <!-- Products will be loaded here -->
+        </div>
+
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="empty-state-icon">📦</div>
+            <h3>Belum ada produk</h3>
+            <p>Produk akan muncul di sini setelah ditambahkan oleh seller</p>
+        </div>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>🛒 Keranjang Belanja</h2>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be loaded here -->
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">Rp 0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">
+                <span>📱</span> Checkout via WhatsApp
+            </button>
+        </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span id="toastIcon">✅</span>
+        <span id="toastMessage">Produk ditambahkan ke keranjang</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                🔩 Toko<span>Baut</span>
+            </div>
+            <p class="footer-credit">
+                Developed by <a href="https://webpro-studio.netlify.app/" target="_blank">WebPro Studio</a>
+            </p>
+            <p class="footer-year">© 2026 All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

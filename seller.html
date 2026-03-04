@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Seller Dashboard - Toko Baut</title>
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WECCC8EBLC"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-WECCC8EBLC');
+    </script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Login Modal -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-box">
+            <h2>🔐 Seller Login</h2>
+            <p>Masukkan password untuk mengakses dashboard</p>
+            <input type="password" class="login-input" id="passwordInput" placeholder="Password" onkeypress="handleLoginKeypress(event)">
+            <button class="login-btn" onclick="login()">Masuk</button>
+            <p class="login-error" id="loginError">❌ Password salah!</p>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <a href="seller.html" class="logo">
+                    <span class="logo-icon">🔩</span>
+                    <h1>Toko<span>Baut</span> <small style="font-weight:400;opacity:0.8">| Seller</small></h1>
+                </a>
+                
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">🏪 Lihat Toko</a>
+                    <button class="nav-link" onclick="logout()">🚪 Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">📦</div>
+                    <div class="stat-info">
+                        <h3 id="statProducts">0</h3>
+                        <p>Total Produk</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon yellow">📁</div>
+                    <div class="stat-info">
+                        <h3 id="statCategories">0</h3>
+                        <p>Kategori</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">💰</div>
+                    <div class="stat-info">
+                        <h3 id="statValue">Rp 0</h3>
+                        <p>Total Nilai Stok</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="action-btn primary" onclick="openAddModal()">
+                    ➕ Tambah Produk Manual
+                </button>
+                <button class="action-btn secondary" onclick="openScraperModal()">
+                    📥 Import dari Shopee
+                </button>
+            </div>
+
+            <!-- Product Table -->
+            <h2 class="section-title">📦 Daftar Produk</h2>
+            <div class="product-table-container">
+                <table class="product-table">
+                    <thead>
+                        <tr>
+                            <th>Gambar</th>
+                            <th>Nama Produk</th>
+                            <th>Kategori</th>
+                            <th>Harga</th>
+                            <th>Stok</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productTableBody">
+                        <!-- Products will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-state-icon">📦</div>
+                <h3>Belum ada produk</h3>
+                <p>Klik tombol "Tambah Produk Manual" atau "Import dari Shopee" untuk menambah produk</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">➕ Tambah Produk Baru</h3>
+                <button class="modal-close" onclick="closeProductModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="productId">
+                
+                <div class="form-group">
+                    <label>Nama Produk *</label>
+                    <input type="text" id="productName" placeholder="Contoh: Baut M8 x 50mm Stainless Steel">
+                </div>
+                
+                <div class="form-group">
+                    <label>Kategori *</label>
+                    <select id="productCategory">
+                        <option value="">-- Pilih Kategori --</option>
+                        <option value="baut">🔩 Baut</option>
+                        <option value="mur">⚙️ Mur</option>
+                        <option value="ring">⭕ Ring</option>
+                        <option value="sekrup">🪛 Sekrup</option>
+                        <option value="paku">📍 Paku</option>
+                        <option value="fisher">🔌 Fisher</option>
+                        <option value="kunci">🔧 Kunci & Alat</option>
+                        <option value="pertanian">🚜 Pertanian</option>
+                        <option value="vbelt">🔄 V-Belt</option>
+                        <option value="bearing">💿 Bearing</option>
+                        <option value="lainnya">📦 Lainnya</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Harga (Rp) *</label>
+                    <input type="number" id="productPrice" placeholder="5000">
+                </div>
+                
+                <div class="form-group">
+                    <label>Stok *</label>
+                    <input type="number" id="productStock" placeholder="100">
+                </div>
+                
+                <div class="form-group">
+                    <label>Deskripsi</label>
+                    <textarea id="productDescription" placeholder="Deskripsi produk..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Gambar Produk</label>
+                    <input type="file" id="productImage" accept="image/*" onchange="previewImage(event)">
+                    <div class="image-preview" id="imagePreview">
+                        <span>📷 Preview gambar</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Link Shopee (opsional)</label>
+                    <input type="url" id="shopeeLink" placeholder="https://shopee.co.id/...">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeProductModal()">Batal</button>
+                <button class="btn btn-primary" onclick="saveProduct()">💾 Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scraper Modal -->
+    <div class="modal-overlay" id="scraperModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>📥 Import dari Shopee</h3>
+                <button class="modal-close" onclick="closeScraperModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="scraper-info">
+                    <h4>📋 Cara Import Produk:</h4>
+                    <ol>
+                        <li>Buka halaman produk Shopee di browser</li>
+                        <li>Tekan F12 atau klik kanan → Inspect</li>
+                        <li>Buka tab "Network", refresh halaman</li>
+                        <li>Cari request "get_purchase" atau yang mengandung data produk</li>
+                        <li>Copy response JSON dan paste di bawah</li>
+                        <li>Atau, copy data manual dalam format JSON yang disediakan</li>
+                    </ol>
+                </div>
+                
+                <div class="form-group">
+                    <label>Format JSON Manual:</label>
+                    <textarea id="manualJson" class="json-input" rows="6" placeholder='[
+  {
+    "name": "Baut M8 x 50mm",
+    "price": 2500,
+    "stock": 100,
+    "category": "baut",
+    "description": "Baut hexagon berkualitas"
+  }
+]'></textarea>
+                </div>
+                
+                <p style="font-size: 0.85rem; color: #6b7280; margin-top: 1rem;">
+                    💡 <strong>Tip:</strong> Kamu bisa import multiple produk sekaligus dengan format array JSON di atas.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeScraperModal()">Batal</button>
+                <button class="btn btn-primary" onclick="importProducts()">📥 Import Produk</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <span id="toastIcon">✅</span>
+        <span id="toastMessage">Berhasil!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                🔩 Toko<span>Baut</span>
+            </div>
+            <p class="footer-credit">
+                Developed by <a href="https://webpro-studio.netlify.app/" target="_blank">WebPro Studio</a>
+            </p>
+            <p class="footer-year">© 2026 All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script src="js/seller.js"></script>
+</body>
+</html>
